@@ -1,0 +1,365 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>เคอร์ลิงฮิรางานะและคาตาคานะ — Kanji Curling</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf2e9;color:#173a32;font-family:system-ui,-apple-system,sans-serif}main{max-width:1100px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:26px}small,.eyebrow{font-size:11px;letter-spacing:2px;color:#58756b}select,button{font:inherit;border:0;border-radius:12px;padding:12px;cursor:pointer}select{background:white;color:#173a32}.stats{display:flex;gap:20px;font-size:14px;margin:20px 0}.stats strong{font-size:23px}.layout{display:grid;grid-template-columns:1fr 285px;gap:20px}.course{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 40px #173a3210}.question{padding:22px;text-align:center}.question h2{margin:8px 0;font-size:26px}.blank{color:#c36b33}canvas{width:100%;display:block;touch-action:none;background:#6eaa72}.panel{background:#fff;border-radius:24px;padding:22px}label{display:block;margin-top:20px;font-weight:600;font-size:14px}input{width:100%;accent-color:#247358;margin:14px 0}button.primary{background:#215e48;color:white;width:100%;font-weight:700;margin-top:18px}button:disabled{opacity:.45;cursor:default}.hint{font-size:13px;line-height:1.8;color:#58756b}.feedback{min-height:112px;padding-top:18px;line-height:1.7;font-size:14px}.feedback strong{display:block;font-size:22px}.legend{font-size:12px;padding:14px 20px;color:#58756b}#result{background:white;border-radius:24px;padding:30px;margin-top:20px}#result h2{margin-top:0}.review{display:grid;gap:10px}.review div{padding:12px;background:#f0f5ef;border-radius:12px;font-size:14px}.hidden{display:none!important}footer{font-size:12px;color:#58756b;margin-top:18px}button.secondary{background:#eaf1e6;color:#215e48;margin-top:10px;width:100%}@media(max-width:760px){main{padding:14px}h1{font-size:21px}.layout{grid-template-columns:1fr}.panel{padding:18px}header{align-items:flex-start}.stats{gap:15px;margin:14px 0}.question{padding:15px}.question h2{font-size:23px}.feedback{min-height:0}label{margin-top:10px}.hint{margin:8px 0}canvas{max-height:440px}.eyebrow{letter-spacing:1px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+ruby{ruby-position:over}rt{font-size:.48em;font-weight:400;letter-spacing:0}.question h2{line-height:2.2}.feedback ruby,.review ruby{line-height:2.1}
+
+.certificate-form{margin:24px 0;padding:20px;background:#edf3eb;border-radius:16px}
+.certificate-form input{display:block;max-width:460px;padding:12px;border:1px solid #b4c9bb;border-radius:8px;background:white;font:inherit}
+.cert-dialog{border:0;border-radius:18px;width:min(950px,96vw);max-height:94vh;padding:20px;background:#edf2e9;color:#173a32}
+.cert-dialog::backdrop{background:#142c24b3}
+.cert-actions{display:flex;justify-content:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cert-actions button{background:#215e48;color:white}
+.certificate{position:relative;padding:54px 40px;text-align:center;background:#fffdf4;border:8px double #a88742;outline:1px solid #a88742;outline-offset:-20px;overflow-wrap:anywhere}
+.certificate .cert-brand{font-size:12px;letter-spacing:3px;color:#7c6639}
+.certificate h2{font-size:42px;margin:20px 0 0;color:#215e48}
+.certificate .cert-name{font-size:32px;font-weight:700;border-bottom:1px solid #c4b37e;max-width:650px;margin:24px auto;padding:8px;white-space:pre-wrap}
+.certificate .cert-score{font-size:28px;font-weight:700;margin:20px}
+.certificate p{line-height:1.8;margin:10px 0}
+.certificate .cert-note{font-size:11px;color:#716b57;margin-top:30px}
+@media(max-width:600px){.certificate{padding:35px 23px}.certificate h2{font-size:30px}.certificate .cert-name{font-size:24px}.cert-dialog{padding:12px}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body{background:white}
+ body>main{display:none!important}
+ .cert-dialog[open]{position:static;width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:visible;background:white}
+ .cert-actions{display:none!important}
+ .certificate{padding:15mm 10mm;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .certificate h2{font-size:36pt}
+ .certificate .cert-name{font-size:25pt}
+}
+
+canvas{max-height:none;aspect-ratio:8 / 7}.stats{flex-wrap:wrap;align-items:center}.question h2{line-height:1.4}.hint{line-height:1.9}.feedback{min-height:90px}@media(max-width:760px){.layout{gap:14px}.question{padding:14px}.question h2{font-size:25px}}
+body{background:#eaf1f5;color:#193f50}main{max-width:1100px}
+canvas{aspect-ratio:8 / 9;max-height:none}
+.layout{grid-template-columns:minmax(0,1fr) 310px}
+.stats{flex-wrap:wrap}.question{padding:16px}.question h2{line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 18px}
+.choices button{background:#e8f0f5;color:#214858;font-size:27px;font-weight:700;border:2px solid transparent}
+.choices button[aria-pressed=true]{background:#214858;color:white;border-color:#e8ac62}
+button.primary{background:#245c78}input{accent-color:#245c78}
+.panel label{font-size:16px}.hint,.legend{font-size:14px}.feedback{min-height:96px}
+.certificate-form input{width:100%}
+@media(max-width:760px){main{padding:14px}.layout{grid-template-columns:1fr}.question h2{font-size:25px}.stats{gap:12px}.hint{font-size:14px}}
+
+main{max-width:920px;padding:16px}h1{font-size:23px}
+.stats{margin:12px 0;gap:16px}.stats strong{font-size:21px}
+.layout{grid-template-columns:minmax(0,520px) minmax(250px,1fr);gap:14px}
+.question{padding:10px}.question h2{margin:4px 0;font-size:25px}
+.rink{position:relative;width:100%;max-width:520px;margin:auto}
+.choice-tray{position:absolute;top:calc(61.111111% - 10px);left:8%;width:84%;transform:translateY(-100%);display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.choices{display:flex;justify-content:center;gap:8px;margin:0;pointer-events:auto}
+.choices button{width:52px;height:52px;padding:4px;font-size:27px;box-shadow:0 3px 9px #234d6225}
+.choices button[hidden],#reselect[hidden]{display:none}
+#reselect{pointer-events:auto;background:#fff;color:#214858;border:1px solid #adc9d7;padding:10px;font-size:14px;box-shadow:0 3px 9px #234d6220}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.panel{padding:16px}.panel label{margin-top:12px}input[type=range]{margin:9px 0}
+button.primary{margin-top:12px}.feedback{min-height:0;padding-top:12px;font-size:14px}
+.legend{font-size:12px;padding:10px 12px}details.howto{margin-top:14px;font-size:14px;color:#58756b}
+details.howto summary{cursor:pointer}details.howto .hint{font-size:13px}footer{margin-top:10px}
+@media(max-width:760px){main{padding:12px}.layout{grid-template-columns:1fr;gap:10px}.rink{max-width:440px}.panel{padding:14px}.choices button{width:44px;height:44px;font-size:25px}.choice-tray{gap:6px}.choices{gap:6px}h1{font-size:21px}.question{padding:8px}.stats{gap:12px;margin:10px 0}}
+
+.layout{align-items:start}
+.panel{padding:14px}
+.shot-controls{display:flex;flex-direction:column;gap:6px}
+.control-row{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;align-items:center;min-height:36px}
+.panel .control-row label{margin:0;font-size:14px;line-height:1.4}
+.control-row label span{white-space:nowrap}
+.control-row input[type=range]{width:100%;min-width:0;margin:0;height:32px}
+.shot-controls button.primary{margin:2px 0 0;padding:10px;min-height:44px}
+.shot-controls button.secondary{margin:0;min-height:44px}
+details.howto{margin-top:12px;border-top:1px solid #d9e5eb;padding-top:10px}
+.panel .feedback{padding-top:10px}
+@media(max-width:760px){.panel{padding:12px}.control-row{grid-template-columns:100px minmax(0,1fr)}}
+.panel .legend{padding:10px 0 0;line-height:1.7}
+.choice-hint{position:absolute;top:61.111111%;left:50%;transform:translate(-50%,-2px);padding:2px 9px;border-radius:8px;background:#edf8fbee;color:#245c78;font-size:14px;font-weight:700;pointer-events:none}
+.choice-hint[hidden]{display:none}
+.choices button{min-width:44px;width:auto;padding:4px 8px;font-size:23px}.question h2{font-size:21px;line-height:1.6;overflow-wrap:anywhere}.choice-tray{left:3%;width:94%}
+@media(max-width:760px){.choices{gap:4px}.choices button{font-size:19px;min-width:38px;padding:4px 5px}.question h2{font-size:19px}}
+#targetCount{padding:6px 10px;margin-left:8px;background:#e8f0f5;border:1px solid #bcd0da}.question h2{font-size:30px;margin:0}h1{font-size:21px}@media(max-width:760px){h1{font-size:18px}}
+</style><main><header><div><div class="eyebrow">ฝึกภาษาญี่ปุ่น · CURLING CLUB</div><h1>เคอร์ลิงคานะ 🥌</h1></div><span class="eyebrow">พื้นฐาน 46 ตัว · สุ่ม 30 ข้อ</span></header>
+<div class="stats"><span>ข้อ <strong id="questionCount">1 / 30</strong></span><span>ภาษาญี่ปุ่น <strong id="languageScore">—</strong></span><span>คะแนน <strong id="gameScore">0</strong></span></div>
+<div class="layout" id="game"><section class="course"><div class="question"><small>เลื่อนฮิรางานะให้หยุดในเป้าคาตาคานะที่ตรงกัน</small><h2 id="questionText" lang="ja"></h2></div>
+<div class="rink"><canvas id="field" width="800" height="900" aria-label="ลานเคอร์ลิง วงกลาง 10 คะแนน วงถัดไป 5 คะแนน วงนอก 2 คะแนน แตะลานเพื่อเล็ง"></canvas></div>
+</section>
+<aside class="panel"><div class="shot-controls"><p class="hint">4 เป้าคงที่ · 30 ข้อต่อรอบ</p><span id="targetLabels" class="sr-only"></span>
+
+<div class="control-row"><label for="angle">ทิศทาง <span id="angleValue"></span></label><input id="angle" type="range" min="-40" max="40" step="1" value="0"></div>
+<div class="control-row"><label for="power">แรงส่ง <span id="powerValue"></span></label><input id="power" type="range" min="1" max="100" value="65"></div>
+<button id="shoot" class="primary" disabled>ปล่อยสโตน</button><button id="next" class="secondary hidden">ดูผล / สร้างเกียรติบัตร</button>
+</div><details class="howto"><summary>วิธีเล่น</summary><p class="hint">ฮิรางานะอยู่บนสโตนแล้ว เล็งไปที่เป้าซึ่งมีคาตาคานะคู่กัน เช่น あ → ア<br>ปรับทิศทางและแรงส่ง แล้วปล่อยสโตน ข้อละ 1 ครั้ง<br>เป้าถูก: วงกลาง 10 / วงถัดไป 5 / วงนอก 2 คะแนน<br>เป้าผิดหรือนอกเป้า: 0 คะแนน ตัดสินเมื่อสโตนหยุด<br>เป้าขยับเล็กน้อย และกระต่ายขาว หมีขาว เรนเดียร์ และตุ๊กตาหิมะข้ามลานทุก 2–3.5 วินาที ชนแล้วสโตนกระเด้ง<br>เป้า 4 เป้า · สุ่ม 30 ข้อจากตัวอักษรพื้นฐาน 46 ตัว</p></details>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div><button id="restart" class="secondary">เริ่มใหม่</button><div class="legend">จุดเริ่มต้นสุ่มซ้ายขวาในแต่ละรอบ · เป้าขยับเล็กน้อยแบบสุ่ม · นับคะแนนจากจุดกึ่งกลางสโตนเมื่อหยุดสนิท · กลาง 10 / รอบกลาง 5 / วงนอก 2 / นอกเป้า 0</div></aside></div>
+<section id="result" class="hidden" aria-live="polite"></section><footer>จำนวนครั้งที่เข้าเป้าถูกและคะแนนกีฬาแสดงแยกกัน · ชื่อสำหรับเกียรติบัตรใช้บนอุปกรณ์นี้เท่านั้น</footer></main><dialog id="certificateDialog" class="cert-dialog" aria-labelledby="certificateTitle">
+<div class="cert-actions"><button id="printCertificate" type="button">พิมพ์ / บันทึกเป็น PDF</button></div>
+<article class="certificate">
+<div class="cert-brand">CURLING · JAPANESE PRACTICE</div>
+<h2 id="certificateTitle">เกียรติบัตรการฝึกฝน</h2>
+<p>ขอมอบเกียรติบัตรฉบับนี้ให้แก่</p>
+<div id="certificateName" class="cert-name"></div>
+<p>เพื่อแสดงว่าได้ทำกิจกรรมฝึกการจับคู่ฮิรางานะและคาตาคานะผ่านเกมเคอร์ลิงครบ 1 รอบ</p>
+<p>ชุดจับคู่ฮิรางานะและคาตาคานะ · จำนวน 30 ข้อ</p>
+<div id="certificateScore" class="cert-score"></div>
+<p id="certificateDifficulty"></p>
+<p id="certificateDate"></p>
+<p class="cert-note">เกียรติบัตรนี้เป็นบันทึกการฝึกฝนในเกม</p>
+</article></dialog>
+
+<script>'use strict';
+const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d');
+const W=800,H=900,target={x:400,y:240},tee={x:400,y:790},STONE_R=25;
+const questions=[["あ", "ア"], ["い", "イ"], ["う", "ウ"], ["え", "エ"], ["お", "オ"], ["か", "カ"], ["き", "キ"], ["く", "ク"], ["け", "ケ"], ["こ", "コ"], ["さ", "サ"], ["し", "シ"], ["す", "ス"], ["せ", "セ"], ["そ", "ソ"], ["た", "タ"], ["ち", "チ"], ["つ", "ツ"], ["て", "テ"], ["と", "ト"], ["な", "ナ"], ["に", "ニ"], ["ぬ", "ヌ"], ["ね", "ネ"], ["の", "ノ"], ["は", "ハ"], ["ひ", "ヒ"], ["ふ", "フ"], ["へ", "ヘ"], ["ほ", "ホ"], ["ま", "マ"], ["み", "ミ"], ["む", "ム"], ["め", "メ"], ["も", "モ"], ["や", "ヤ"], ["ゆ", "ユ"], ["よ", "ヨ"], ["ら", "ラ"], ["り", "リ"], ["る", "ル"], ["れ", "レ"], ["ろ", "ロ"], ["わ", "ワ"], ["を", "ヲ"], ["ん", "ン"]];
+let houses=[];
+let choices=[],answer='',round=[],questionIndex=0,totalPoints=0,correctCount=0,records=[];
+function shuffle(array){const r=array.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r;}
+function reset(){round=shuffle(questions).slice(0,30);questionIndex=0;totalPoints=0;correctCount=0;records=[];loadQuestion();}
+function setupHouses(){
+ const count=4;
+ choices=shuffle([answer,...shuffle(questions.map(q=>q[1]).filter(k=>k!==answer)).slice(0,count-1)]);
+ const bases=[[210,170],[590,170],[210,405],[590,405]];
+ houses=choices.map((label,i)=>({label,x:bases[i][0],y:bases[i][1]}));
+ $('targetLabels').textContent=choices.join(' · ');
+}
+function housePosition(h){return {x:h.x+target.x-targetHome.x,y:h.y+target.y-targetHome.y};}
+let selected=null,phase='choose',stone={...tee,vx:0,vy:0},frame=0,lastTime=0,accumulator=0;
+let outcome=null,trail=[],particles=[],celebration=0;
+const targetHome={x:400,y:240};
+let targetMotion,targetAxis='y';
+function newTargetSegment(){
+ const next={x:target.x,y:target.y};
+ if(targetAxis==='y')next.y=targetHome.y+(Math.random()*2-1)*14;
+ else next.x=targetHome.x+(Math.random()*2-1)*36;
+ targetMotion={from:{x:target.x,y:target.y},to:next,
+   elapsed:0,duration:2+Math.random()*2};
+ targetAxis=targetAxis==='y'?'x':'y';
+}
+function moveTarget(dt){
+ if(phase==='finished')return;
+ targetMotion.elapsed+=dt;
+ const t=Math.min(1,targetMotion.elapsed/targetMotion.duration),ease=t*t*(3-2*t);
+ target.x=targetMotion.from.x+(targetMotion.to.x-targetMotion.from.x)*ease;
+ target.y=targetMotion.from.y+(targetMotion.to.y-targetMotion.from.y)*ease;
+ if(t===1)newTargetSegment();
+}
+const animalTypes=[
+ {kind:'rabbit',name:'กระต่ายขาว',r:24,speed:165},
+ {kind:'bear',name:'หมีขาว',r:39,speed:95},
+ {kind:'reindeer',name:'กวางเรนเดียร์',r:32,speed:125},
+ {kind:'snowman',name:'ตุ๊กตาหิมะ',r:31,speed:115}
+];
+let animals=[],animalWait=1.5,animalClock=0,animalIndex=0,animalHits=0;
+function updateAnimals(dt){
+ if(phase==='finished')return;
+ animalClock+=dt;animalWait-=dt;
+ for(const a of animals){a.x+=a.vx*dt;a.cooldown=Math.max(0,a.cooldown-dt);}
+ animals=animals.filter(a=>a.x>-90&&a.x<W+90);
+ if(animalWait<=0&&animals.length<4){
+   const type=animalTypes[animalIndex%animalTypes.length];animalIndex++;
+   const direction=Math.random()<.5?1:-1;
+   const lanes=[335,395,625,675];
+   animals.push({...type,x:direction>0?-55:W+55,y:lanes[Math.floor(Math.random()*lanes.length)],
+     vx:direction*type.speed,cooldown:0});
+   animalWait=2+Math.random()*1.5;
+ }
+}
+function collideAnimals(){
+ for(const a of animals){
+   const dx=stone.x-a.x,dy=stone.y-a.y,d=Math.hypot(dx,dy),min=STONE_R+a.r;
+   if(d>=min)continue;
+   const nx=d?dx/d:0,ny=d?dy/d:1;
+   stone.x=a.x+nx*(min+.5);stone.y=a.y+ny*(min+.5);
+   if(a.cooldown>0)continue;
+   const dot=(stone.vx-a.vx)*nx+stone.vy*ny;
+   if(dot<0){stone.vx-=1.6*dot*nx;stone.vy-=1.6*dot*ny;}
+   stone.vx+=a.vx*.5;stone.vy+=ny*35;
+   const speed=Math.hypot(stone.vx,stone.vy);
+   if(speed>480){stone.vx*=480/speed;stone.vy*=480/speed;}
+   a.cooldown=.6;animalHits++;
+   $('feedback').textContent=`ชน${a.name}! สโตนกระเด้งออกด้านข้าง`;
+   if(!reducedMotion)for(let i=0;i<14;i++){
+     const angle=Math.random()*Math.PI*2;
+     particles.push({x:stone.x,y:stone.y,vx:Math.cos(angle)*100,vy:Math.sin(angle)*100,life:.5,age:0,color:'#d3efff'});
+   }
+ }
+}
+function ellipse(x,y,rx,ry,color){
+ ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();
+}
+function drawAnimal(a){
+ ctx.save();ctx.translate(a.x,a.y);ctx.scale(a.vx>0?1:-1,1);
+ const walk=reducedMotion?0:Math.sin(animalClock*10)*4;
+ ellipse(0,18,a.r+7,8,'#23495825');
+ if(a.kind==='rabbit'){
+   ellipse(-3,1,23,15,'#fff');ellipse(16,-10,13,13,'#fff');
+   ellipse(11,-32,5,18,'#fff');ellipse(22,-30,5,17,'#fff');
+   ellipse(11,-32,2,12,'#e9bfc4');ellipse(22,-30,2,11,'#e9bfc4');
+   circle(-25,-2,7,'#fff');ellipse(-11,14+walk,10,5,'#e4edf3');ellipse(15,14-walk,9,5,'#e4edf3');
+   circle(21,-13,2.5,'#264b60');circle(29,-7,2.5,'#e2a7aa');
+ }else if(a.kind==='bear'){
+   ellipse(-4,0,40,26,'#fefefe');ellipse(30,-15,23,21,'#fff');
+   circle(16,-34,8,'#fff');circle(38,-33,7,'#fff');circle(16,-34,4,'#c7d8e2');
+   ellipse(-24,25+walk,10,9,'#e7eff3');ellipse(19,25-walk,10,9,'#e7eff3');
+   ellipse(45,-8,12,9,'#e6eff5');circle(52,-12,4,'#294958');circle(34,-21,3,'#294958');
+ }else if(a.kind==='snowman'){
+   circle(0,7,28,'#e0edf5');circle(0,4,25,'#fff');circle(0,-31,19,'#fff');
+   ctx.fillStyle='#23475b';ctx.fillRect(-17,-59,34,12);ctx.fillRect(-12,-76,24,20);
+   ctx.fillStyle='#dd817b';ctx.fillRect(-17,-17,34,7);ctx.fillRect(10,-14,7,20);
+   circle(-6,-35,2.5,'#284958');circle(6,-35,2.5,'#284958');
+   ctx.fillStyle='#e7a35a';ctx.beginPath();ctx.moveTo(0,-31);ctx.lineTo(21,-27);ctx.lineTo(0,-24);ctx.fill();
+   for(const y of [-2,9,19])circle(0,y,2.5,'#315366');
+   ctx.strokeStyle='#8c6d4c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-22,0);ctx.lineTo(-44,-15+walk);ctx.moveTo(22,0);ctx.lineTo(44,-15-walk);ctx.stroke();
+ }else{
+   ellipse(-3,0,31,18,'#a77d56');ellipse(24,-18,13,22,'#b68d63');
+   ellipse(34,-33,17,11,'#c29a70');circle(41,-36,2.5,'#263e45');circle(50,-31,4,'#654b3a');
+   ctx.strokeStyle='#755943';ctx.lineWidth=5;ctx.lineCap='round';
+   ctx.beginPath();
+   for(const x of [-18,17]){ctx.moveTo(x,11);ctx.lineTo(x-3,30+(x<0?walk:-walk));}
+   ctx.stroke();ctx.lineWidth=3;
+   ctx.beginPath();ctx.moveTo(25,-40);ctx.lineTo(18,-65);ctx.moveTo(20,-56);ctx.lineTo(9,-62);
+   ctx.moveTo(21,-51);ctx.lineTo(31,-59);ctx.moveTo(38,-41);ctx.lineTo(40,-64);
+   ctx.moveTo(40,-56);ctx.lineTo(50,-62);ctx.moveTo(40,-51);ctx.lineTo(33,-58);ctx.stroke();
+   ellipse(-31,-4,8,5,'#f3e3cd');
+ }
+ ctx.restore();
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function updateControls(){
+ $('angleValue').textContent=$('angle').value+'°';$('powerValue').textContent=$('power').value+'%';
+ $('shoot').disabled=selected===null||!['choose','aim'].includes(phase);
+}
+function loadQuestion(){
+ const q=round[questionIndex];answer=q[1];setupHouses();
+ $('questionText').textContent=q[0];$('questionCount').textContent=(questionIndex+1)+' / '+round.length;
+ cancelAnimationFrame(frame);tee.x=180+Math.random()*440;selected=q[0];phase='aim';stone={...tee,vx:0,vy:0};
+ outcome=null;trail=[];particles=[];celebration=0;accumulator=0;
+ animals=[];animalWait=1.5;animalClock=0;animalIndex=Math.floor(Math.random()*animalTypes.length);animalHits=0;
+ target.x=targetHome.x;target.y=targetHome.y;targetAxis='y';newTargetSegment();
+ $('result').classList.add('hidden');$('next').classList.add('hidden');
+ $('languageScore').textContent=correctCount+' / '+round.length;$('gameScore').textContent=totalPoints;
+ $('angle').value=0;$('power').value=65;$('angle').disabled=$('power').disabled=false;
+ $('feedback').textContent='เล็งสโตนฮิรางานะไปยังเป้าคาตาคานะที่ตรงกัน';updateControls();
+ lastTime=performance.now();frame=requestAnimationFrame(tick);
+}
+function shoot(){
+ if(phase!=='aim'||selected===null)return;
+ phase='sliding';const a=Number($('angle').value)*Math.PI/180,speed=80+Number($('power').value)*3.5;
+ stone.vx=Math.sin(a)*speed;stone.vy=-Math.cos(a)*speed;
+ $('angle').disabled=$('power').disabled=true;$('shoot').disabled=true;
+
+ $('feedback').textContent='สโตนกำลังไหล… รอจนหยุดแล้วจึงนับคะแนน';
+}
+function pointsAt(x,y,h){
+ const p=housePosition(h),d=Math.hypot(x-p.x,y-p.y);
+ return d<=28+1e-7?10:d<=55+1e-7?5:d<=95+1e-7?2:0;
+}
+function landingHouse(x,y){return houses.find(h=>pointsAt(x,y,h)>0)||null;}
+function settle(out=false){
+ if(phase!=='sliding')return;
+ stone.vx=stone.vy=0;phase='finished';
+ const landed=out?null:landingHouse(stone.x,stone.y);
+ const zone=landed?pointsAt(stone.x,stone.y,landed):0,correct=landed?.label===answer;
+ outcome={selected,landed:landed?.label||'นอกเป้า',correct,zone,points:correct?zone:0,
+ date:new Intl.DateTimeFormat('th-TH',{dateStyle:'long',timeZone:'Asia/Bangkok'}).format(new Date())};
+ correctCount+=correct?1:0;totalPoints+=outcome.points;records.push({...outcome,question:round[questionIndex][0],answer});
+ $('languageScore').textContent=correctCount+' / '+round.length;$('gameScore').textContent=totalPoints;
+ $('feedback').textContent=correct?`เข้าเป้าถูก! ${selected} → ${answer} · คะแนน ${outcome.points}`:
+ `${selected} คู่กับ ${answer} · หยุดที่ ${outcome.landed} จึงได้ 0 คะแนน`;
+ $('next').textContent=questionIndex<round.length-1?'ข้อต่อไป':'ดูผล / สร้างเกียรติบัตร';$('next').classList.remove('hidden');
+ if(correct&&zone>0){
+   celebration=3;
+   if(!reducedMotion)for(let i=0;i<130;i++){const a=Math.random()*Math.PI*2,s=80+Math.random()*240;particles.push({x:stone.x,y:stone.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.4+Math.random(),age:0,color:['#ffd66e','#60dac8','#ff8eae','#fff'][i%4]})}
+ }
+}
+function physics(dt){
+ if(phase!=='sliding')return;
+ const speed=Math.hypot(stone.vx,stone.vy),next=Math.max(0,speed-95*dt);
+ if(speed){stone.vx*=next/speed;stone.vy*=next/speed;}
+ stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;
+ collideAnimals();
+ if(stone.x<36+STONE_R||stone.x>W-36-STONE_R||stone.y<36+STONE_R||stone.y>H-36-STONE_R){settle(true);return;}
+ if(Math.hypot(stone.vx,stone.vy)<3)settle();
+}
+function tick(now){
+ const dt=Math.max(0,Math.min(.05,(now-lastTime)/1000));lastTime=now;accumulator+=dt;
+ while(accumulator>=1/120){moveTarget(1/120);updateAnimals(1/120);physics(1/120);accumulator-=1/120}
+ if(phase==='sliding'){trail.push({x:stone.x,y:stone.y});if(trail.length>35)trail.shift();}
+ celebration=Math.max(0,celebration-dt);
+ particles.forEach(p=>{p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt;});particles=particles.filter(p=>p.age<p.life);
+ draw();frame=requestAnimationFrame(tick);
+}
+function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#264d62';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ecf8fc';ctx.fillRect(30,30,W-60,H-60);
+ for(let i=0;i<16;i++){ctx.fillStyle=i%2?'#dceff455':'#ffffff66';ctx.fillRect(36,36+i*52,W-72,52)}
+ ctx.strokeStyle='#b1d2dc';ctx.lineWidth=2;ctx.strokeRect(36,36,W-72,H-72);
+ ctx.strokeStyle='#a8c6d044';ctx.beginPath();ctx.moveTo(400,36);ctx.lineTo(400,H-36);ctx.stroke();
+ houses.forEach(h=>{
+  const p=housePosition(h);
+  circle(p.x,p.y,95,'#b4d8ed');circle(p.x,p.y,55,'#fffef6');circle(p.x,p.y,28,'#e9928b');
+  ctx.strokeStyle='#2b546655';ctx.lineWidth=2;
+  [28,55,95].forEach(r=>{ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.stroke()});
+  ctx.fillStyle='#183f50';ctx.textAlign='center';ctx.font='bold 32px system-ui';ctx.fillText(h.label,p.x,p.y+11);
+  ctx.font='14px system-ui';ctx.fillStyle='#315469';ctx.fillText('5',p.x,p.y-37);ctx.fillText('2',p.x,p.y-73);
+ });
+ ctx.strokeStyle='#e4a5a6';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(36,550);ctx.lineTo(W-36,550);ctx.stroke();
+ ctx.fillStyle='#6c8d9d';ctx.font='14px system-ui';
+ ctx.strokeStyle='#7fa3b255';ctx.beginPath();ctx.arc(tee.x,tee.y,44,0,Math.PI*2);ctx.stroke();
+ if(trail.length>1){ctx.strokeStyle='#7aa6be66';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+ if(phase==='aim'){
+   ctx.save();ctx.translate(stone.x,stone.y);ctx.rotate(Number($('angle').value)*Math.PI/180);
+   ctx.strokeStyle='#2c6582';ctx.lineWidth=5;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(0,-36);ctx.lineTo(0,-83);ctx.moveTo(-10,-72);ctx.lineTo(0,-83);ctx.lineTo(10,-72);ctx.stroke();ctx.restore();
+ }
+ circle(stone.x+3,stone.y+7,STONE_R+2,'#29455633');circle(stone.x,stone.y,STONE_R+2,'#597889');circle(stone.x,stone.y-2,STONE_R,'#e9eef0');
+ ctx.strokeStyle='#dd796e';ctx.lineWidth=7;ctx.beginPath();ctx.arc(stone.x,stone.y-2,17,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+ ctx.fillStyle='#183f50';ctx.font='bold 25px system-ui';ctx.fillText(selected||'?',stone.x,stone.y+9);
+ animals.forEach(drawAnimal);
+ for(const p of particles){ctx.globalAlpha=Math.min(1,(p.life-p.age)*2);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,7,4)}ctx.globalAlpha=1;
+ if(celebration>0){
+  ctx.fillStyle='#214858ee';ctx.beginPath();ctx.roundRect(180,400,440,85,18);ctx.fill();
+  ctx.fillStyle='#ffe29b';ctx.font='bold 32px system-ui';ctx.fillText(`ยอดเยี่ยม! +${outcome.points} คะแนน`,400,452);
+ }
+}
+function showResult(){
+ if(phase!=='finished')return;
+ $('next').classList.add('hidden');
+ const r=$('result');r.replaceChildren();r.classList.remove('hidden');
+ const h=document.createElement('h2');h.textContent='จบการฝึกเคอร์ลิง! 🥌';
+ const p=document.createElement('p');p.textContent=`ภาษาญี่ปุ่น: ${correctCount} / ${round.length} ข้อ · คะแนนเคอร์ลิง: ${totalPoints} / ${round.length*10}`;
+ const feedback=document.createElement('p');feedback.textContent='ทำครบ '+round.length+' ข้อแล้ว';
+ r.append(h,p,feedback);addCertificateForm(r);
+ const replay=document.createElement('button');replay.className='secondary';replay.textContent='เล่นอีกครั้ง';replay.onclick=()=>{reset();$('game').scrollIntoView({block:'start'})};r.append(replay);r.scrollIntoView({block:'start'});
+}
+function addCertificateForm(result){
+ const form=document.createElement('form');form.className='certificate-form';
+ const label=document.createElement('label');label.htmlFor='learnerName';label.textContent='ชื่อสำหรับเกียรติบัตร';
+ const input=document.createElement('input');input.id='learnerName';input.required=true;input.maxLength=80;input.autocomplete='name';input.placeholder='กรอกชื่อของคุณ';
+ const button=document.createElement('button');button.type='submit';button.className='primary';button.textContent='สร้างเกียรติบัตร';form.append(label,input,button);
+ form.onsubmit=e=>{
+  e.preventDefault();const name=input.value.trim();
+  if(!name){input.setCustomValidity('กรุณากรอกชื่อ');input.reportValidity();return;}
+  $('certificateName').textContent=name;
+  $('certificateScore').textContent=`คะแนนเคอร์ลิง ${totalPoints} / ${round.length*10}`;
+  $('certificateDifficulty').textContent=`ภาษาญี่ปุ่น ${correctCount} / ${round.length} ข้อ · ฝึกเคอร์ลิงครบ 1 รอบ`;
+  $('certificateDate').textContent=`วันที่ ${outcome.date}`;
+  $('certificateDialog').showModal();
+ };
+ input.oninput=()=>input.setCustomValidity('');result.append(form);
+}
+
+$('angle').oninput=$('power').oninput=updateControls;
+$('shoot').onclick=shoot;$('next').onclick=()=>{if(phase!=='finished')return;if(questionIndex<round.length-1){questionIndex++;loadQuestion()}else showResult();};$('restart').onclick=reset;
+$('printCertificate').onclick=()=>window.print();
+$('certificateDialog').onclick=e=>{
+ if(e.target!==$('certificateDialog'))return;
+ const r=$('certificateDialog').getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('certificateDialog').close();
+};
+canvas.onpointerdown=e=>{
+ if(phase!=='aim')return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+ $('angle').value=Math.max(-40,Math.min(40,Math.atan2(x-tee.x,tee.y-y)*180/Math.PI));updateControls();
+};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!$('certificateDialog').open){e.preventDefault();shoot()}});
+document.addEventListener('visibilitychange',()=>{lastTime=performance.now()});
+reset();
+</script></html>
